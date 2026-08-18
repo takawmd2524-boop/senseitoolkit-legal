@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー | 先生の時短ツール</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; line-height: 1.8; color: #222; }
+  h1 { font-size: 1.5rem; border-bottom: 2px solid #1f6f5c; padding-bottom: 12px; }
+  h2 { font-size: 1.1rem; margin-top: 2em; color: #14493c; }
+  .updated { color: #666; font-size: 0.85rem; margin-bottom: 2em; }
+  .meta { color: #555; font-size: 0.9rem; margin-bottom: 2em; }
+  a { color: #1f6f5c; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92rem; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f7f5; }
+  ul { padding-left: 1.3em; }
+  .note { background: #fdeeee; border-left: 3px solid #d98; padding: 12px 16px; margin: 1em 0; font-size: 0.92rem; }
+  footer { margin-top: 3em; color: #777; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>プライバシーポリシー</h1>
+<p class="updated">制定日: 2026年7月27日</p>
+<p class="meta">提供者: 相馬貴彦（個人開発）　/　対象アプリ: 先生の時短ツール（TAKA.SenseiToolkit）</p>
+
+<p>「先生の時短ツール」（以下「本アプリ」）は、小学校教員向けに、名簿・席替え・出欠・提出物・テスト成績・計算プリント・週案ノートの作成を端末内だけで完結させることを設計方針としています。本アプリは会員登録やログインを必要とせず、開発者が運営するサーバーも存在しません。</p>
+<ul>
+  <li>会員登録なし</li>
+  <li>広告なし</li>
+  <li>アクセス解析（analytics SDK）なし</li>
+  <li>自社サーバーへの送信なし</li>
+</ul>
+
+<h2>取得する情報</h2>
+<p>本アプリは、以下の情報を先生ご自身の入力により端末内に保存します。これらの情報は本アプリの外部（開発者・第三者を問わず）へ送信されることはありません。</p>
+<ul>
+  <li>名簿（氏名・出席番号・備考）</li>
+  <li>座席・グループ分けの設定</li>
+  <li>出欠記録および提出物の状況</li>
+  <li>テストの点数・備考</li>
+  <li>週案ノート（指導案）の作成内容</li>
+</ul>
+<p>これらのデータは、ご利用の端末にのみ保存されます（Capacitor Preferences機能を使用）。アプリを削除すると、保存されていたデータも端末から消去されます。</p>
+
+<h2>AI機能とデータの送信先</h2>
+<p>週案ノートの作成支援、および計算プリントの「AIで作る」機能は、端末の状況に応じて次の優先順位で動作します。</p>
+<table>
+  <tr><th>経路</th><th>送信先</th><th>送信される内容</th></tr>
+  <tr>
+    <td>① 端末内Foundation Models<br><small>（iOS 26以降）</small></td>
+    <td>なし（端末内で完結）</td>
+    <td>外部への送信は一切発生しません。</td>
+  </tr>
+  <tr>
+    <td>② BYOK（先生ご自身のAPIキー）<br><small>（iOS 15〜25、任意設定）</small></td>
+    <td>Anthropic, PBC（Claude API）</td>
+    <td>教科・学年・単元名など、授業案作成に必要な範囲のテキストのみ。</td>
+  </tr>
+  <tr>
+    <td>③ どちらも未設定の場合</td>
+    <td>なし</td>
+    <td>AI機能は利用できない旨を表示し、他の機能はすべて通常どおり使えます。</td>
+  </tr>
+</table>
+<p class="note">②のBYOK経路であっても、名簿・出欠・成績など児童生徒の個人情報がAI機能に送信されることはありません。送信されるのは教科・学年・単元・時間数といった授業設計上のパラメータのみです。APIキーはお使いの端末内にのみ保存され、開発者はキーの内容を一切取得できません。</p>
+
+<h2>保存場所と削除</h2>
+<p>本アプリが保存するすべてのデータは、お使いの端末（iPhone / iPad）の中だけに存在します。iOS標準のバックアップ機能をご利用の場合、バックアップにデータが含まれることがありますが、これはOSの一般的な仕組みによるものであり、本アプリが独自にサーバーへ送信するものではありません。</p>
+<p>データを削除するには、本アプリをアンインストールしてください。アプリ内の各データ（名簿・出欠など）は、それぞれの画面からも個別に削除できます。</p>
+
+<h2>第三者提供・広告</h2>
+<p>本アプリは、広告表示のためのSDKや、行動履歴を収集するアクセス解析ツールを組み込んでいません。データブローカーへのデータ提供、および第三者への販売も行いません。</p>
+<p>PDF書き出し・共有機能をご利用になった場合、iOS標準の共有シート（AirDrop、メール、他アプリへの受け渡しなど）を通じて、先生ご自身が選択した送信先にファイルが渡ります。これは先生の明示的な操作によるものであり、本アプリまたは開発者がその内容を取得することはありません。</p>
+
+<h2>お子さまの情報について</h2>
+<p>本アプリは教員による校務利用を目的としており、児童生徒ご本人が直接利用するものではありません。名簿等に含まれるお子さまの情報は、上記「取得する情報」「保存場所と削除」に記載のとおり端末内にのみ保存され、外部への送信は行われません。</p>
+
+<h2>お問い合わせ</h2>
+<p>本ポリシーの内容、または本アプリにおける情報の取り扱いについてご質問がある場合は、以下までご連絡ください。</p>
+<p><strong>相馬貴彦</strong><br>先生の時短ツール　開発者<br><a href="mailto:takawmd2524@gmail.com">takawmd2524@gmail.com</a></p>
+
+<footer>
+  <p>本ポリシーは、機能追加等に伴い改定する場合があります。改定後のポリシーは本ページに掲載した時点から効力を生じます。</p>
+  <p><a href="index.html">トップに戻る</a> ｜ <a href="support.html">サポート</a></p>
+</footer>
+</body>
+</html>
